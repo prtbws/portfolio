@@ -24,7 +24,7 @@ const PORTFOLIO_DATA = {
     { name: 'LinkedIn', href: 'https://www.linkedin.com/in/prtbws/', external: true, icon: 'linkedin' },
     { name: 'Twitter', href: 'https://x.com/prtbws', external: true, icon: 'x' },
     { name: 'Mail', href: 'mailto:prtbws@zohomail.in', external: false, icon: 'mail' },
-    { name: 'Resume', href: 'https://prtbws.github.io/prtbws/resume.pdf', external: true, icon: 'resume' },
+    { name: 'Resume', href: 'https://prtbws.github.io/portfolio/resume.pdf', external: true, icon: 'resume' },
   ],
 
   projects: [
@@ -811,7 +811,8 @@ function initVisitorCounter() {
   const el = document.getElementById('visitor-count');
   if (!el) return;
 
-  const COUNTER_BASE = 'https://api.counterapi.dev/v1/prtbws/portfolio';
+  const ABACUS_BASE = 'https://abacus.jasoncameron.dev';
+  const COUNTER_KEY = 'prtbws/portfolio';
   let hasVisited = false;
   let fallback = 0;
 
@@ -821,12 +822,14 @@ function initVisitorCounter() {
     fallback = Number.isNaN(stored) || stored < 0 ? 0 : stored;
   } catch {}
 
-  const endpoint = hasVisited ? `${COUNTER_BASE}/` : `${COUNTER_BASE}/up`;
+  const endpoint = hasVisited
+    ? `${ABACUS_BASE}/get/${COUNTER_KEY}`
+    : `${ABACUS_BASE}/hit/${COUNTER_KEY}`;
 
   fetch(endpoint)
     .then((res) => (res.ok ? res.json() : Promise.reject()))
     .then((data) => {
-      const count = typeof data?.count === 'number' ? data.count : fallback;
+      const count = typeof data?.value === 'number' ? data.value : fallback;
       try {
         localStorage.setItem('prtbws_view_count_v2', String(count));
         if (!hasVisited) sessionStorage.setItem('prtbws_visited', 'true');
@@ -1156,12 +1159,8 @@ function renderContactPage() {
       <div class="section-band"><div class="section-band-inner"></div></div>
       <form class="contact-form" id="contact-form">
         <div class="form-field">
-          <label class="form-label" for="cf-name">Name</label>
-          <input id="cf-name" class="form-input" type="text" required placeholder="Your name" />
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="cf-email">Email</label>
-          <input id="cf-email" class="form-input" type="email" required placeholder="you@example.com" />
+          <label class="form-label" for="cf-subject">Subject</label>
+          <input id="cf-subject" class="form-input" type="text" required placeholder="What's this about?" />
         </div>
         <div class="form-field">
           <label class="form-label" for="cf-msg">Message</label>
@@ -1179,11 +1178,8 @@ function renderContactPage() {
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     playPopSound(880, 0.08);
-    const name = document.getElementById('cf-name').value.trim();
-    const email = document.getElementById('cf-email').value.trim();
-    const msg = document.getElementById('cf-msg').value.trim();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+    const subject = encodeURIComponent(document.getElementById('cf-subject').value.trim());
+    const body = encodeURIComponent(document.getElementById('cf-msg').value.trim());
     window.location.href = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
   });
 }
