@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partha Biswas - Portfolio</title>
+  <meta
+    name="description"
+    content="AI & Data Science undergraduate at IIITDM Kurnool. Building backend systems with Django & FastAPI, Rust developer tools, and quantitative ML pipelines."
+  />
+  <link rel="icon" href="./images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./style.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Global top horizontal dashed guide and center vertical dashed column rails -->
+    <div class="global-top-guide" aria-hidden="true"></div>
+    <div class="global-rails" aria-hidden="true"></div>
+
+    <!-- Fixed Top Navbar -->
+    <header class="navbar-wrapper">
+      <nav class="navbar-inner" aria-label="Primary Navigation">
+        <a href="#/" class="nav-brand" data-route="/">
+          <span class="font-instrument nav-monogram">PRTBWS</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-desktop">
+          <div class="nav-links" id="desktop-nav-links">
+            <a href="#/" class="nav-link active" data-route="/" data-nav-id="home">
+              <span>Home</span>
+              <span class="nav-dot"></span>
+            </a>
+            <a href="#/projects" class="nav-link" data-route="/projects" data-nav-id="projects">
+              <span>Projects</span>
+            </a>
+            <a href="#/experience" class="nav-link" data-route="/experience" data-nav-id="experience">
+              <span>Experience</span>
+            </a>
+            <div class="nav-more-wrap" id="nav-more-wrap">
+              <button type="button" class="nav-link nav-more-btn" data-nav-id="more" aria-expanded="false">
+                <span>More</span>
+                <svg class="nav-chevron" viewBox="0 0 512 512" width="12" height="12" fill="currentColor">
+                  <path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z" />
+                </svg>
+              </button>
+              <div class="nav-dropdown" id="nav-more-dropdown">
+                <a href="#/blogs" class="dropdown-item" data-route="/blogs">Blogs</a>
+                <a href="#/books" class="dropdown-item" data-route="/books">Books</a>
+                <a href="#/favourites" class="dropdown-item" data-route="/favourites">Favourites</a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle-desktop"
+            class="theme-btn"
+            aria-label="Toggle color theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile" id="nav-mobile-wrap">
+          <button
+            type="button"
+            id="theme-toggle-mobile"
+            class="theme-btn"
+            aria-label="Toggle color theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <span class="mobile-divider"></span>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <svg class="icon-hamburger" viewBox="0 0 512 512" width="22" height="22" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-miterlimit="10" stroke-width="48" d="M88 152h336M88 256h336M88 360h336" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 512 512" width="22" height="22" fill="currentColor">
+              <path d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z" />
+            </svg>
+          </button>
+
+          <div class="mobile-dropdown" id="mobile-dropdown">
+            <a href="#/" class="dropdown-item" data-route="/">Home</a>
+            <a href="#/projects" class="dropdown-item" data-route="/projects">Projects</a>
+            <a href="#/experience" class="dropdown-item" data-route="/experience">Experience</a>
+            <a href="#/blogs" class="dropdown-item" data-route="/blogs">Blogs</a>
+            <a href="#/books" class="dropdown-item" data-route="/books">Books</a>
+            <a href="#/favourites" class="dropdown-item" data-route="/favourites">Favourites</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-main" class="main-container"></main>
+  </div>
+
+  <script src="./script.js?v=4"></script>
+</body>
+</html>

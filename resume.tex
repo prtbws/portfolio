@@ -1,0 +1,151 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, top=0.38in, bottom=0.38in, left=0.48in, right=0.48in]{geometry}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{22, 54, 92}
+\definecolor{muted}{RGB}{75, 85, 99}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=primary,
+  linkcolor=primary,
+  pdftitle={Partha Biswas - Resume},
+  pdfauthor={Partha Biswas}
+}
+
+\pagestyle{empty}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ATS-friendly section header macro
+\newcommand{\resumesection}[1]{%
+  \vspace{5.5pt}%
+  {\normalsize\bfseries\color{primary}\MakeUppercase{#1}}\par
+  \vspace{1.5pt}%
+  {\color{primary}\hrule height 0.75pt}%
+  \vspace{3pt}%
+}
+
+% Entry header: Title (left) and Date/Tech (right)
+\newcommand{\entryheader}[4]{%
+  \vspace{1pt}%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2} \\
+    \textit{\color{muted}#3} & \textit{\color{muted}#4}
+  \end{tabularx}%
+  \vspace{1.5pt}%
+}
+
+% Compact bullet list environment
+\newenvironment{resumelist}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.1em}%
+    \setlength{\labelwidth}{0.7em}%
+    \setlength{\labelsep}{0.4em}%
+    \setlength{\itemsep}{1.2pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.5pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{%
+  \end{list}%
+  \vspace{1.5pt}%
+}
+
+\begin{document}
+
+%-------------------- HEADER --------------------
+\begin{center}
+  {\fontsize{20}{23}\selectfont\bfseries\color{primary} PARTHA BISWAS}\\[3pt]
+  {\small
+    +91-6262969231 \;\textbar\;
+    \href{mailto:prtbws@zohomail.in}{prtbws@zohomail.in} \;\textbar\;
+    \href{https://linkedin.com/in/prtbws}{linkedin.com/in/prtbws} \;\textbar\;
+    \href{https://github.com/prtbws}{github.com/prtbws} \;\textbar\;
+    \href{https://codolio.com/profile/prtbws}{codolio.com/profile/prtbws}
+  }
+\end{center}
+\vspace{-4pt}
+
+%-------------------- SUMMARY --------------------
+\resumesection{Professional Summary}
+\textbf{Artificial Intelligence \& Data Science} undergraduate (B.Tech, \textbf{7.3 CGPA}) with strong foundations in \textbf{Data Structures \& Algorithms (700+ problems solved)}, \textbf{Machine Learning}, and \textbf{Algorithmic Trading}. Hands-on experience in \textbf{C++}, \textbf{Python}, \textbf{Pandas}, \textbf{NumPy}, \textbf{PyTorch}, \textbf{Scikit-learn}, and \textbf{JavaScript}, backed by \textbf{1750+ LeetCode} and \textbf{1375+ Codeforces (Pupil)} ratings. Aspiring \textbf{Data Scientist} and \textbf{Open Source Contributor}.
+
+%-------------------- TECHNICAL SKILLS --------------------
+\resumesection{Technical Skills}
+\begin{resumelist}
+  \item \textbf{Languages:} \textbf{C++}, \textbf{Python}, \textbf{C}, \textbf{JavaScript}, HTML, CSS
+  \item \textbf{AI, Data Science \& Libraries:} \textbf{Pandas}, \textbf{NumPy}, \textbf{PyTorch}, \textbf{Scikit-learn}, \textbf{Matplotlib}, \textbf{Plotly}, \textbf{yfinance}, \textbf{Node.js}
+  \item \textbf{Developer Tools:} \textbf{Git}, \textbf{GitHub}, \textbf{GCC Compiler}
+  \item \textbf{Core Competencies:} \textbf{Data Structures \& Algorithms (DSA)}, \textbf{Competitive Programming}, \textbf{Object-Oriented Programming (OOP)}, \textbf{Machine Learning}, \textbf{Data Analysis}, \textbf{Algorithmic Trading}
+\end{resumelist}
+
+%-------------------- EDUCATION --------------------
+\resumesection{Education}
+\entryheader
+  {Indian Institute of Information Technology, Design \& Manufacturing (IIITDM)}
+  {Kurnool, AP, India}
+  {B.Tech in Artificial Intelligence \& Data Science \;\textbar\; \textbf{CGPA: 7.3}}
+  {Dec 2025 -- May 2029 (Expected)}
+\begin{resumelist}
+  \item \textbf{Relevant Coursework:} Data Structures, Analysis of Algorithms, Object-Oriented Programming, Data Science Foundations.
+\end{resumelist}
+
+%-------------------- PROJECTS --------------------
+\resumesection{Projects}
+
+\entryheader
+  {Quantitative Stock Selector \;\textbar\; \href{https://github.com/prtbws/stock-market-analysis/tree/main}{GitHub}}
+  {Python, Pandas, NumPy, yfinance, Matplotlib, Plotly}
+  {Algorithmic Equity Screening Engine}
+  {}
+\begin{resumelist}
+  \item Engineered an automated \textbf{Python stock screening engine} filtering high-probability equities across all \textbf{500 stocks} in the \textbf{NIFTY 500} index.
+  \item Integrated \textbf{4 quantitative technical indicators} (\textbf{SMA}, \textbf{RSI}, \textbf{ADX}, \textbf{Supertrend}) with \textbf{momentum analysis} for systematic signal generation.
+  \item Backtested strategies over \textbf{5 years of historical data}, achieving a \textbf{60\% accuracy rate} with a \textbf{20\% weekly profit target} capped at a \textbf{5\% max weekly loss} (\textbf{4:1 reward-to-risk ratio}).
+\end{resumelist}
+
+\entryheader
+  {Zed CPH \;\textbar\; \href{https://github.com/prtbws/zed-cph}{GitHub}}
+  {Rust, C++, Competitive Companion, HTTP/JSON}
+  {Competitive Programming Helper for Zed Editor}
+  {}
+\begin{resumelist}
+  \item Developed a lightweight \textbf{Competitive Programming Helper (CPH)} CLI runner bringing automated test-case parsing and execution to the \textbf{Zed editor}.
+  \item Implemented a local \textbf{HTTP listener} integrating with the \textbf{Competitive Companion} browser extension to parse problem test cases directly from platforms like \textbf{Codeforces} and \textbf{AtCoders}.
+  \item Built an automated \textbf{compilation and diff-checking pipeline} supporting rapid local testing, execution time tracking, and instant verdict comparison.
+\end{resumelist}
+
+%-------------------- HACKATHONS & LEADERSHIP --------------------
+\resumesection{Hackathons \& Leadership}
+\entryheader
+  {Solasta 2026 GDG Hackathon}
+  {Feb 2026}
+  {Developer \& Team Participant \;\textbar\; Community Event Discovery Platform}
+  {IIITDM Kurnool, India}
+\begin{resumelist}
+  \item Collaborated in a team to build a \textbf{Community Event Discovery Platform} streamlining local event discovery and student engagement.
+  \item Built responsive \textbf{frontend UI components} using semantic \textbf{HTML}, custom \textbf{CSS architecture}, and interactive \textbf{JavaScript}.
+  \item Managed team code integration and version tracking via \textbf{Git} and \textbf{GitHub} workflows under strict hackathon deadlines.
+\end{resumelist}
+
+%-------------------- ACHIEVEMENTS & COMPETITIVE PROGRAMMING --------------------
+\resumesection{Achievements \& Competitive Programming}
+\begin{resumelist}
+  \item \textbf{700+ DSA Problems Solved:} Resolved \textbf{700+ algorithmic and data structure problems} across \textbf{3 platforms} (LeetCode, Codeforces, CodeChef), verified on \href{https://codolio.com/profile/prtbws}{Codolio}.
+  \item \textbf{LeetCode (1750+ Peak Rating):} Attained a \textbf{1750+} peak contest rating, demonstrating fast algorithmic execution under timed constraints.
+  \item \textbf{Codeforces (1375+ Max Rating -- Pupil):} Achieved \textbf{Pupil} rank with a \textbf{1375+} maximum global contest rating.
+  \item \textbf{CodeChef (2-Star Rating):} Earned verified \textbf{2-Star} status via consistent performance in rated programming contests.
+\end{resumelist}
+
+\end{document}
