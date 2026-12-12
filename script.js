@@ -28,6 +28,7 @@ const PORTFOLIO_DATA = {
   ],
 
   projects: [
+
     {
       id: 'zed-cph',
       title: 'zed-cph',
@@ -91,6 +92,8 @@ const PORTFOLIO_DATA = {
         'Fed EFFR         NY Fed API',
       ],
     },
+
+    
   ],
 
   techCategories: [
@@ -636,13 +639,22 @@ function renderHomePage() {
         )}
         <div class="projects-grid">
           ${projects
+            .slice(0, 2)
             .map((p, idx) => {
-              const cls = idx === 0 ? 'grid-tl' : idx === 1 ? 'grid-tr' : 'grid-full';
+              const cls = idx === 0 ? 'grid-tl' : 'grid-tr';
               return projectCardHTML(p, cls);
             })
             .join('')}
         </div>
+        <div class="projects-more-wrap">
+          <a href="#/projects" class="projects-more-tag" data-route="/projects">
+            <span>More</span>
+            ${ICONS.arrowDiag}
+          </a>
+        </div>
       </section>
+
+      <div class="section-band"><div class="section-band-inner"></div></div>
 
       <!-- Tech Stack Section -->
       <section class="tech-section rise-in" style="animation-delay:0.24s">

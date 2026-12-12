@@ -831,7 +831,7 @@ html.dark .avatar-switch-btn {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  padding: 12px 0 24px;
+  padding: 12px 0 16px;
   margin: 0 -4px;
 }
 
@@ -839,6 +839,37 @@ html.dark .avatar-switch-btn {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+.projects-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 24px;
+}
+
+.projects-more-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background-color: var(--card-bg);
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.projects-more-tag:hover {
+  background-color: var(--pill-active-bg);
+  color: var(--text);
+  border-color: var(--pill-active-border);
+  transform: translateY(-1px);
+}
+
+.projects-more-tag:hover .arrow-diag {
+  transform: translate(2px, -2px) rotate(-45deg);
 }
 
 .project-card {
