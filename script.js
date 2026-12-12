@@ -246,15 +246,6 @@ const PORTFOLIO_DATA = {
     },
   ],
 
-  blogs: [
-    {
-      title: 'Hashnode Engineering & AI Notes',
-      meta: 'hashnode.com/@prtbws',
-      desc: 'Articles and technical write-ups on Machine Learning, Data Science, Algorithmic Trading, and Competitive Programming.',
-      url: 'https://hashnode.com/@prtbws',
-    },
-  ],
-
   books: [
     {
       title: 'Introduction to Algorithms (CLRS)',
@@ -1184,33 +1175,6 @@ function renderContactPage() {
   });
 }
 
-function renderBlogsPage() {
-  const main = document.getElementById('app-main');
-  main.innerHTML = `
-    <div class="subpage-wrap rise-in">
-      ${backHomeHTML()}
-      <div class="section-band"><div class="section-band-inner"></div></div>
-      <div style="padding:28px 0">
-        <h1 class="subpage-title">Blogs</h1>
-        <p class="subpage-subtitle">Writing about AI, Data Science, algorithms, and systems on Hashnode.</p>
-      </div>
-      <div class="section-band"><div class="section-band-inner"></div></div>
-      <div class="item-list">
-        ${PORTFOLIO_DATA.blogs
-          .map(
-            (b) => `
-          <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="list-card">
-            <span class="list-card-title">${b.title} ↗</span>
-            <span class="list-card-meta">${b.meta}</span>
-            <p class="list-card-desc">${b.desc}</p>
-          </a>`
-          )
-          .join('')}
-      </div>
-    </div>
-  `;
-}
-
 function renderBooksPage() {
   const main = document.getElementById('app-main');
   main.innerHTML = `
@@ -1273,7 +1237,6 @@ const ROUTES = {
   '/projects': renderProjectsPage,
   '/experience': renderExperiencePage,
   '/contact': renderContactPage,
-  '/blogs': renderBlogsPage,
   '/books': renderBooksPage,
   '/favourites': renderFavouritesPage,
 };
