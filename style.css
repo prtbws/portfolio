@@ -1705,12 +1705,61 @@ html.dark .avatar-switch-btn {
   box-shadow: 0 0 0 4px var(--bg);
 }
 
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
 .timeline-period {
   font-family: 'Geist Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-subtle);
+}
+
+.timeline-tag {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background-color: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+/* 3 category colors: Education, Internship, Full Time */
+.timeline-tag--education {
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+.timeline-tag--internship {
+  color: #5eead4;
+  background-color: rgba(45, 212, 191, 0.15);
+}
+
+.timeline-tag--full-time {
+  color: #fcd34d;
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html.dark .timeline-tag--education {
+  color: #1d4ed8;
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+html.dark .timeline-tag--internship {
+  color: #0f766e;
+  background-color: rgba(20, 184, 166, 0.14);
+}
+
+html.dark .timeline-tag--full-time {
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.14);
 }
 
 .timeline-role {

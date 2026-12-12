@@ -162,6 +162,8 @@ const PORTFOLIO_DATA = {
     
   ],
 
+  // Open Source & Milestones
+
   contributions: [
     {
       org: 'Open Source & Developer Tools',
@@ -193,10 +195,20 @@ const PORTFOLIO_DATA = {
       org: 'Hackathons & Academic Milestones',
       items: [
         {
+          title: 'ICPC Asia West Online Round 2026 — Competitive Programming',
+          tag: '2026',
+          url: 'https://www.linkedin.com/in/prtbws/overlay/Certifications/975078955/treasury/?profileId=ACoAAF2tdRsBVkojZvzuhd4JwY_hk02eq6w3pJo',
+          status: 'participated',
+          details: [
+            'Participated in the ICPC Asia West Online Round 2026 as part of a 3-member team with Ashwin and Samarth.',
+            'Solved 4 out of 10 algorithmic problems, securing an overall rank of approximately 1800 in our debut ICPC season.',
+          ],
+        },
+        {
           title: 'Solasta 2026 GDG Hackathon — Community Event Discovery',
           tag: 'Feb 2026',
           url: 'https://github.com/prtbws',
-          status: 'open',
+          status: 'done',
           details: [
             'Collaborated at Google Developer Groups on Campus (IIITDM Kurnool) to build a campus event discovery platform.',
             'Built responsive frontend UI components and managed Git branching & pull requests under a 24-hour sprint.',
@@ -211,6 +223,7 @@ const PORTFOLIO_DATA = {
       period: 'Dec 2025 — May 2029 (Expected)',
       role: 'B.Tech in Artificial Intelligence & Data Science',
       org: 'IIITDM Kurnool · Andhra Pradesh, India (CGPA: 7.3)',
+      tag: 'Education', //'Internship', Full Time
       bullets: [
         'Core Coursework: Data Structures, Analysis of Algorithms, Object-Oriented Programming, Data Science Foundations.',
         'Building quantitative equity screeners, Rust developer tooling, and Django/FastAPI backend services.',
@@ -221,6 +234,7 @@ const PORTFOLIO_DATA = {
       period: 'Aug 2026 - Present',
       role: 'Sub Coordinator',
       org: 'Google Developer Groups On Campus IIITDM Kurnool',
+      // tag: 'Full Time',
       bullets: [
         'Built a Community Event Discovery Platform to simplify local event discovery and student engagement.',
         'Developed responsive frontend UI with semantic HTML, custom CSS, and interactive JavaScript.',
@@ -231,6 +245,7 @@ const PORTFOLIO_DATA = {
       period: 'Aug 2026 - Oct 2026 · 3 mos',
       role: 'Sub Coordinator',
       org: 'DataWorks Club IIITDM Kurnool',
+      // tag: 'Internship',
       bullets: [
         'Taught Python to juniors',
         "Volunteering at many events.",
@@ -1105,6 +1120,10 @@ function renderProjectsPage() {
   `;
 }
 
+function expTagSlug(tag) {
+  return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function renderExperiencePage() {
   const main = document.getElementById('app-main');
   main.innerHTML = `
@@ -1123,7 +1142,14 @@ function renderExperiencePage() {
             (item) => `
           <div class="timeline-item">
             <span class="timeline-node"></span>
-            <p class="timeline-period">${item.period}</p>
+            <div class="timeline-meta">
+              <p class="timeline-period">${item.period}</p>
+              ${
+                item.tag
+                  ? `<span class="timeline-tag timeline-tag--${expTagSlug(item.tag)}">${item.tag}</span>`
+                  : ''
+              }
+            </div>
             <h2 class="timeline-role">${item.role}</h2>
             <p class="timeline-org">${item.org}</p>
             <ul class="timeline-bullets">
